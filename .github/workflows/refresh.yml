@@ -1,0 +1,30 @@
+name: Refresh Museums Data
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'   # Every Monday 5AM UTC
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Fetch museums from Overpass
+        run: node scripts/fetch-museums.js
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/museums.json
+          git diff --staged --quiet || git commit -m "chore: refresh museums data $(date -u +%Y-%m-%d)"
+          git push

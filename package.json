@@ -1,0 +1,11 @@
+{
+  "name": "missionmischief-museums",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-museums.js"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
