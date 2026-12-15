@@ -8,7 +8,7 @@ stores as flat JSON, serves via GitHub Pages at zero cost.
 
 Fetch URL:
 ```
-https://missionmischief-museums.github.io/data/museums.json
+https://mission-mischief.github.io/museums/data/museums.json
 ```
 
 ---
@@ -219,7 +219,7 @@ jobs:
 1. Repo Settings → Pages → Deploy from branch → main → /root
 2. Add `.nojekyll` file at root
 3. Add `_config.yml` at root: `plugins: []`
-4. Live at: `https://missionmischief-museums.github.io/data/museums.json`
+4. Live at: `https://mission-mischief.github.io/museums/data/museums.json`
 
 ---
 

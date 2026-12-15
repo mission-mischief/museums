@@ -50,7 +50,7 @@ async function fetchMuseums() {
     const subtype = tags['tourism'] || 'museum';
 
     return {
-      id: `mus_${stateSlug}_${citySlug}_${index}`,
+      id: stateSlug && citySlug ? `mus_${stateSlug}_${citySlug}_${index}` : `mus_${el.type}_${el.id}`,
       name: tags['name'] || 'Unknown Museum',
       type: 'museum',
       subtype,
