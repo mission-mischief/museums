@@ -19,6 +19,7 @@ jobs:
         run: npm install
 
       - name: Fetch museums from Overpass
+        timeout-minutes: 30
         run: node scripts/fetch-museums.js
 
       - name: Validate record count
