@@ -54,17 +54,23 @@ async function queryMirror(url, query) {
 
 async function fetchState(state, bbox) {
   const [s, w, n, e] = bbox;
-  const query = `[out:json][timeout:60];(node["tourism"~"^(museum|gallery)$"](${s},${w},${n},${e});way["tourism"~"^(museum|gallery)$"](${s},${w},${n},${e});relation["tourism"~"^(museum|gallery)$"](${s},${w},${n},${e}););out center tags;`;
+  const query = `[out:json][timeout:90];(node["tourism"~"^(museum|gallery)$"](${s},${w},${n},${e});way["tourism"~"^(museum|gallery)$"](${s},${w},${n},${e});relation["tourism"~"^(museum|gallery)$"](${s},${w},${n},${e}););out center tags;`;
 
-  for (const mirror of MIRRORS) {
-    try {
-      const data = await queryMirror(mirror, query);
-      return data.elements;
-    } catch (e) {
-      console.log(`  ${mirror} failed: ${e.message}`);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) {
+      console.log(`  Retry ${attempt} for ${state} after 30s...`);
+      await sleep(30000);
+    }
+    for (const mirror of MIRRORS) {
+      try {
+        const data = await queryMirror(mirror, query);
+        return data.elements;
+      } catch (e) {
+        console.log(`  ${mirror} failed: ${e.message}`);
+      }
     }
   }
-  console.log(`  WARNING: all mirrors failed for ${state}, skipping`);
+  console.log(`  WARNING: all mirrors failed for ${state} after 3 attempts, skipping`);
   return [];
 }
 
@@ -110,7 +116,7 @@ async function fetchMuseums() {
     }
 
     console.log(`${elements.length} (total: ${museums.length})`);
-    await sleep(10000);
+    await sleep(15000);
   }
 
   fs.writeFileSync('data/museums.json', JSON.stringify(museums, null, 2));
