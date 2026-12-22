@@ -4,7 +4,7 @@ Standalone data repo for [Mission Mischief](https://missionmischief.online) — 
 
 **Live data:** https://mission-mischief.github.io/museums/data/museums.json
 
-**Records:** <!-- RECORD_COUNT_START -->19670<!-- RECORD_COUNT_END -->
+**Records:** <!-- RECORD_COUNT_START -->14649<!-- RECORD_COUNT_END -->
 
 ---
 
