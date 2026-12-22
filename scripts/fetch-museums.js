@@ -58,8 +58,8 @@ async function fetchState(state, bbox) {
 
   for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt > 0) {
-      console.log(`  Retry ${attempt} for ${state} after 30s...`);
-      await sleep(30000);
+      console.log(`  Retry ${attempt} for ${state} after 15s...`);
+      await sleep(15000);
     }
     for (const mirror of MIRRORS) {
       try {
@@ -116,7 +116,7 @@ async function fetchMuseums() {
     }
 
     console.log(`${elements.length} (total: ${museums.length})`);
-    await sleep(15000);
+    await sleep(8000);
   }
 
   fs.writeFileSync('data/museums.json', JSON.stringify(museums, null, 2));
