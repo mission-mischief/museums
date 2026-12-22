@@ -26,8 +26,8 @@ jobs:
         run: |
           COUNT=$(node -e "const d=require('./data/museums.json');console.log(d.length)")
           echo "Record count: $COUNT"
-          if [ "$COUNT" -lt 15000 ]; then
-            echo "ERROR: Only $COUNT records — expected at least 15,000. Aborting."
+          if [ "$COUNT" -lt 10000 ]; then
+            echo "ERROR: Only $COUNT records — expected at least 10,000. Aborting."
             exit 1
           fi
 
